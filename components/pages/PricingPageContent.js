@@ -96,10 +96,10 @@ export default function PricingPageContent() {
             <span>↔</span> Vuốt ngang để xem thêm
           </p>
           <div className="table-scroll">
-            <table className="matrix matrix--numbers">
+            <table className="matrix matrix--numbers matrix--sticky">
               <thead>
                 <tr>
-                  <th scope="col">Số người</th>
+                  <th scope="col">Tổng số người</th>
                   {PRICING_MATRIX.columns.map((column) => (
                     <th key={column.id} scope="col">
                       {column.label}
@@ -138,7 +138,7 @@ export default function PricingPageContent() {
             <span>↔</span> Vuốt ngang để xem thêm
           </p>
           <div className="table-scroll">
-            <table className="matrix">
+            <table className="matrix matrix--sticky">
               <thead>
                 <tr>
                   <th scope="col">

@@ -1,83 +1,13 @@
-/* Camp Nhà Thỏ — service worker (generated 20260928) */
-const CACHE_VERSION = '20260928';
-const STATIC_CACHE = 'campnhatho-static-' + CACHE_VERSION;
-
-const PRECACHE_URLS = [
-  '/',
-  '/favicon.ico',
-  '/fonts/be-vietnam-pro-vietnamese-400-normal.woff2',
-  '/images/hero-camping.webp',
-];
-
-self.addEventListener('install', function (event) {
+/* The old site installed a caching service worker. This one removes it: clears its caches and unregisters. */
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then(function (cache) {
-      return cache.addAll(PRECACHE_URLS).catch(function () {
-        /* Precache best-effort — missing file must not block install */
-      });
-    }).then(function () {
-      return self.skipWaiting();
-    })
-  );
-});
-
-self.addEventListener('activate', function (event) {
-  event.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(
-        keys
-          .filter(function (key) { return key.startsWith('campnhatho-static-') && key !== STATIC_CACHE; })
-          .map(function (key) { return caches.delete(key); })
-      );
-    }).then(function () {
-      return self.clients.claim();
-    })
-  );
-});
-
-function isCacheableAsset(url) {
-  if (url.origin !== self.location.origin) return false;
-  return /\.(css|js|webp|png|jpg|jpeg|gif|svg|woff2?|ico)$/i.test(url.pathname)
-    || url.pathname.startsWith('/_next/static/');
-}
-
-self.addEventListener('fetch', function (event) {
-  if (event.request.method !== 'GET') return;
-
-  var url = new URL(event.request.url);
-
-  if (url.pathname.endsWith('.html') || url.pathname === '/') {
-    event.respondWith(
-      fetch(event.request)
-        .then(function (response) {
-          var copy = response.clone();
-          caches.open(STATIC_CACHE).then(function (cache) {
-            cache.put(event.request, copy);
-          });
-          return response;
-        })
-        .catch(function () {
-          return caches.match(event.request);
-        })
-    );
-    return;
-  }
-
-  if (!isCacheableAsset(url)) return;
-
-  event.respondWith(
-    caches.match(event.request).then(function (cached) {
-      if (cached) return cached;
-      return fetch(event.request).then(function (response) {
-        if (!response || response.status !== 200 || response.type === 'opaque') {
-          return response;
-        }
-        var copy = response.clone();
-        caches.open(STATIC_CACHE).then(function (cache) {
-          cache.put(event.request, copy);
-        });
-        return response;
-      });
-    })
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((key) => key.startsWith('campnhatho-')).map((key) => caches.delete(key)));
+      await self.registration.unregister();
+      const clients = await self.clients.matchAll({ type: 'window' });
+      clients.forEach((client) => client.navigate(client.url));
+    })()
   );
 });

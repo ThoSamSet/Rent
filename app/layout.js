@@ -1,29 +1,39 @@
 import './globals.css';
-import '@/styles/mag/tokens.css';
-import '@/styles/mag/base.css';
-import '@/styles/mag/chrome.css';
-import '@/styles/mag/blocks.css';
-import '@/styles/mag/pages.css';
-import '@/styles/mag/schedule.css';
-import '@/styles/mag/faq.css';
-import '@/styles/mag/article.css';
-import '@/styles/mag/booking.css';
-import '@/styles/mag/art.css';
-import '@/styles/mag/mono.css';
-import '@/styles/mag/motion.css';
-import { beVietnamPro, urbanist } from '@/lib/fonts';
-import ClientProviders from '@/components/ux/ClientProviders';
+import { beVietnamPro, josefinSans } from '@/lib/fonts';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
-import Masthead from '@/components/mag/Masthead';
-import Colophon from '@/components/mag/Colophon';
+
+const TITLE = 'Camp Nhà Thỏ – Cùng đi. Cùng chill.';
+const DESCRIPTION = 'Trải nghiệm cắm trại cao cấp. Ngồi bên lửa trại, chậm lại một đêm.';
+const OG_IMAGE = {
+  url: '/images/og-image.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Đỉnh núi phủ tuyết ửng hồng lúc chạng vạng',
+};
 
 export const metadata = {
-  metadataBase: new URL('https://campnhatho.com'),
-  title: {
-    default: 'Camp Nhà Thỏ',
-    template: '%s | Camp Nhà Thỏ',
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: `%s | ${SITE_NAME}` },
+  description: DESCRIPTION,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'vi_VN',
+    url: '/',
+    siteName: SITE_NAME,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
-  description: 'Share đồ camping, đưa đón và setup trại quanh Kanto, Nhật Bản.',
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -33,29 +43,21 @@ export const metadata = {
     apple: '/apple-touch-icon.png',
   },
   manifest: '/site.webmanifest',
-  verification: {
-    google: '6Jb7Q150HqA8yTBqcR8_sUdWY2mwKTpTIoPTJhN8iVY',
-  },
+  verification: { google: '6Jb7Q150HqA8yTBqcR8_sUdWY2mwKTpTIoPTJhN8iVY' },
 };
 
-/** Mark the page for motion before first paint so the cover does not flash before its intro. */
-const MOTION_FLAG =
-  "if(window.matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('motion')";
+export const viewport = {
+  themeColor: '#0d0d0d',
+  colorScheme: 'dark',
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="vi" className={`${beVietnamPro.variable} ${urbanist.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: MOTION_FLAG }} />
-      </head>
+    <html lang="vi" className={`${beVietnamPro.variable} ${josefinSans.variable}`}>
       <body>
-        <ClientProviders>
-          <Masthead />
-          <div className="site-main" id="noi-dung">
-            {children}
-          </div>
-          <Colophon />
-        </ClientProviders>
+        <SiteHeader />
+        <main>{children}</main>
+        <SiteFooter />
         <GoogleAnalytics />
       </body>
     </html>

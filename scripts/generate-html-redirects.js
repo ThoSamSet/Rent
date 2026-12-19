@@ -8,25 +8,28 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const publicDir = path.join(root, 'public');
 
-const redirects = [
-  { file: 'index.html', target: '/' },
-  { file: 'about.html', target: '/about' },
-  { file: 'equipment.html', target: '/equipment' },
-  { file: 'options.html', target: '/options' },
-  { file: 'pricing.html', target: '/pricing' },
-  { file: 'schedule.html', target: '/schedule' },
-  { file: 'dat-lich.html', target: '/dat-lich' },
-  { file: 'calculator.html', target: '/pricing' },
-  { file: 'faq.html', target: '/faq' },
-  { file: 'locations.html', target: '/locations' },
-  { file: 'Notes.html', target: '/pricing' },
-  { file: 'contact.html', target: '/dat-lich#lien-he' },
-  { file: 'blog/index.html', target: '/blog' },
-  { file: 'blog/chonbaicamtraimuachen/index.html', target: '/blog/chonbaicamtraimuachen' },
-  { file: 'blog/checklistcampingnhatban/index.html', target: '/blog/checklistcampingnhatban' },
-  { file: 'blog/campingnhatban/index.html', target: '/blog/campingnhatban' },
-  { file: 'blog/campingsakura2026/index.html', target: '/blog/campingsakura2026' },
+/** Old pages from the previous site: each now sends visitors to the home page. */
+const OLD_PAGES = [
+  'about',
+  'equipment',
+  'options',
+  'pricing',
+  'schedule',
+  'dat-lich',
+  'calculator',
+  'faq',
+  'locations',
+  'Notes',
+  'contact',
+  'film',
+  'blog',
+  'blog/chonbaicamtraimuachen',
+  'blog/checklistcampingnhatban',
+  'blog/campingnhatban',
+  'blog/campingsakura2026',
 ];
+
+const redirects = OLD_PAGES.map((page) => ({ file: `${page}.html`, target: '/' }));
 
 function html(target) {
   return `<!DOCTYPE html>

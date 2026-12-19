@@ -1,6 +1,8 @@
 # Rent
-Camp Nhà Thỏ — static website (HTML/CSS/JS).
+Camp Nhà Thỏ — trang chủ campnhatho.com (Next.js, xuất tĩnh lên GitHub Pages).
 
-## Testing
+- `npm run dev`: chạy thử trên máy
+- `npm run build`: build ra `out/`
+- `npm run test:e2e`: kiểm tra trang chủ bằng Playwright
 
-See [TESTING.md](TESTING.md). Quick start: `npm install && npm run playwright:install && npm run test:full`
+Mô tả thiết kế: `web-moi/CLAUDE.md` (thư mục CNT-MKT). Web cũ (giá, lịch, đặt lịch, blog) được lưu ở nhánh `v2.0` và tag `backup-2026-12-20`.

@@ -14,15 +14,10 @@ export default [
       'sw.js',
       'out/**',
       '.next/**',
-      'lib/*.js',
-      '!lib/constants.js',
-      '!lib/seo.js',
-      '!lib/fonts.js',
-      '!lib/social.js',
     ],
   },
   {
-    files: ['app/**/*.js', 'components/**/*.js', 'layouts/**/*.js', 'lib/**/*.js'],
+    files: ['app/**/*.js', 'components/**/*.js', 'lib/**/*.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',

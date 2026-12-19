@@ -1,4 +1,4 @@
-import { SITE_URL } from '@/lib/constants';
+import { SITE_URL } from '@/lib/site';
 
 const LOCAL_BUSINESS = {
   '@context': 'https://schema.org',
@@ -7,7 +7,7 @@ const LOCAL_BUSINESS = {
   description:
     'Share đồ camping, đưa đón từ Tokyo, Saitama, Kanagawa và dựng trại sẵn tại các bãi quanh Phú Sĩ và Kanto.',
   url: `${SITE_URL}/`,
-  image: `${SITE_URL}/images/hero-camping.webp`,
+  image: `${SITE_URL}/images/og-image.jpg`,
   address: {
     '@type': 'PostalAddress',
     addressRegion: 'Shizuoka',

@@ -179,7 +179,6 @@ a:focus-visible {
   font-size: clamp(44px, 6.8vw, 104px);
   line-height: 1.05;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -192,7 +191,7 @@ a:focus-visible {
 /* Màn hình hẹp: giữ một hàng bằng cách thu cỡ chữ theo bề ngang. */
 @media (max-width: 560px) {
   .hero__title {
-    font-size: 7.4vw;
+    font-size: 9.2vw;
   }
 
   .hero__sub {

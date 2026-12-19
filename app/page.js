@@ -1,3 +1,5 @@
+import LocalBusinessJsonLd from '@/components/seo/LocalBusinessJsonLd';
+
 const TOP_TILES = [
   {
     src: '/images/xuan-he.webp',
@@ -57,6 +59,7 @@ function TileImage({ item }) {
 export default function HomePage() {
   return (
     <>
+      <LocalBusinessJsonLd />
       <section className="hero" aria-labelledby="hero-title">
         <picture>
           <source media="(max-width: 700px)" srcSet="/images/hero-phu-si-mobile.webp" width="1080" height="1920" />

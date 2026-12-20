@@ -13,27 +13,41 @@ export const metadata = {
 
 export default function FaqPage() {
   return (
-    <div className="faq">
-      <header className="faq__intro">
-        <p className="faq__eyebrow">Hỏi đáp</p>
-        <h1 className="faq__title">Những điều hay được hỏi.</h1>
-        <p className="faq__deck">
-          Từ chuyện đặt lịch, đi lại, cho tới đêm đầu tiên ngủ ngoài trời. Gõ vài chữ để tìm nhanh, hoặc đọc dần từng
-          nhóm.
-        </p>
-      </header>
-
-      <FaqList categories={FAQ_CATEGORIES} />
-
-      <section className="faq__end" aria-labelledby="faq-end-title">
-        <h2 id="faq-end-title" className="faq__end-title">
-          Chưa thấy câu bạn cần?
-        </h2>
-        <p className="faq__end-text">Nhắn cho tụi mình, Thỏ trả lời hết.</p>
-        <a href={CONTACT_URL} className="btn" target="_blank" rel="noopener">
-          Liên hệ
-        </a>
+    <>
+      <section className="hero hero--mono" aria-labelledby="faq-title">
+        <picture>
+          <source media="(max-width: 700px)" srcSet="/images/faq-hero-mobile.webp" width="1080" height="1920" />
+          <img
+            className="hero__img"
+            src="/images/faq-hero-desktop.webp"
+            alt="Hai người ngồi ghế xếp dưới mái tarp, nhìn ra thung lũng và dãy núi xa"
+            width="2400"
+            height="1350"
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="hero__text">
+          <p className="hero__eyebrow">Hỏi đáp</p>
+          <h1 id="faq-title" className="hero__title">
+            Về Camp Nhà Thỏ
+          </h1>
+          <p className="hero__sub">Gõ vài chữ để tìm nhanh.</p>
+        </div>
       </section>
-    </div>
+
+      <div className="faq">
+        <FaqList categories={FAQ_CATEGORIES} />
+
+        <section className="faq__end" aria-labelledby="faq-end-title">
+          <h2 id="faq-end-title" className="faq__end-title">
+            Chưa thấy câu bạn cần?
+          </h2>
+          <p className="faq__end-text">Nhắn cho tụi mình, Thỏ trả lời hết.</p>
+          <a href={CONTACT_URL} className="btn" target="_blank" rel="noopener">
+            Liên hệ
+          </a>
+        </section>
+      </div>
+    </>
   );
 }

@@ -466,6 +466,12 @@ h3.tile__title {
     animation: rise 1.1s var(--ease-out) both;
   }
 
+  .hero--mono .hero__img {
+    animation:
+      hero-zoom 10s var(--ease-out) both,
+      to-mono 2.6s ease-in-out 0.4s both;
+  }
+
   .hero__eyebrow {
     animation-delay: 0.3s;
   }
@@ -502,6 +508,12 @@ h3.tile__title {
 @keyframes hero-zoom {
   from {
     transform: scale(1.1);
+  }
+}
+
+@keyframes to-mono {
+  from {
+    filter: grayscale(0) contrast(1);
   }
 }
 
@@ -578,36 +590,12 @@ h3.tile__title {
 .faq {
   max-width: 860px;
   margin-inline: auto;
-  padding: 168px var(--gutter) 0;
+  padding: 0 var(--gutter);
 }
 
-.faq__intro {
-  text-align: center;
-}
-
-.faq__eyebrow {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.faq__title {
-  margin-top: 16px;
-  font-family: var(--heading);
-  font-weight: 300;
-  font-size: clamp(40px, 6vw, 80px);
-  line-height: 1.1;
-  text-wrap: balance;
-}
-
-.faq__deck {
-  max-width: 560px;
-  margin: 24px auto 0;
-  font-size: 17px;
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.72);
+/* Hero trang Hỏi đáp: ảnh trắng đen; khi tải trang, màu nhạt dần sang trắng đen. */
+.hero--mono .hero__img {
+  filter: grayscale(1) contrast(1.05);
 }
 
 /* Dính ngay dưới header; phần đệm trên phủ cả khe sau header để chữ bên dưới không lộ ra. */

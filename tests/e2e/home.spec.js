@@ -34,7 +34,7 @@ test('giảm chuyển động: thẻ lật đứng ở lớp A', async ({ page }
 
 test('trang Hỏi đáp: có nội dung, ẩn khỏi Google và trang chủ', async ({ page, request }) => {
   await page.goto('/faq');
-  await expect(page.locator('h1')).toHaveText('Những điều hay được hỏi.');
+  await expect(page.locator('h1')).toHaveText('Về Camp Nhà Thỏ');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   expect(await page.locator('.faq__item').count()).toBeGreaterThan(40);
 

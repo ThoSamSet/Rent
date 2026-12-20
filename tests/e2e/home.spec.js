@@ -31,3 +31,19 @@ test('giảm chuyển động: thẻ lật đứng ở lớp A', async ({ page }
   await expect(page.locator('.flip__dot--a')).toHaveCSS('opacity', '1');
   await expect(page.locator('.flip__dot--b')).toHaveCSS('opacity', '0.35');
 });
+
+test('trang Hỏi đáp: có nội dung, ẩn khỏi Google và trang chủ', async ({ page, request }) => {
+  await page.goto('/faq');
+  await expect(page.locator('h1')).toHaveText('Những điều hay được hỏi.');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  expect(await page.locator('.faq__item').count()).toBeGreaterThan(40);
+
+  await page.getByLabel('Tìm câu hỏi').fill('dat coc');
+  await expect(page.locator('.faq__item')).toHaveCount(1);
+  await expect(page.locator('.faq__item')).toHaveAttribute('open', '');
+
+  await page.goto('/');
+  await expect(page.locator('a[href*="faq"]')).toHaveCount(0);
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).not.toContain('faq');
+});

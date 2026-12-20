@@ -15,6 +15,7 @@ const TOP_TILES = [
     title: 'Lều – The Shelter',
     strong: 'Rộng rãi, ấm áp, riêng tư',
     light: 'Đầy đủ dụng cụ chuẩn pro camping.',
+    href: '/the-shelter',
   },
 ];
 

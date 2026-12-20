@@ -6,5 +6,6 @@ export default function sitemap() {
   return [
     { url: SITE_URL, lastModified: new Date(), changeFrequency: 'monthly', priority: 1 },
     { url: `${SITE_URL}/campsites`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/the-shelter`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
   ];
 }

@@ -17,7 +17,6 @@ const OLD_PAGES = [
   'schedule',
   'dat-lich',
   'calculator',
-  'faq',
   'locations',
   'Notes',
   'contact',

@@ -466,6 +466,12 @@ h3.tile__title {
     animation: rise 1.1s var(--ease-out) both;
   }
 
+  .hero--mono .hero__img {
+    animation:
+      hero-zoom 10s var(--ease-out) both,
+      to-mono 2.6s ease-in-out 0.4s both;
+  }
+
   .hero__eyebrow {
     animation-delay: 0.3s;
   }
@@ -502,6 +508,12 @@ h3.tile__title {
 @keyframes hero-zoom {
   from {
     transform: scale(1.1);
+  }
+}
+
+@keyframes to-mono {
+  from {
+    filter: grayscale(0) contrast(1);
   }
 }
 
@@ -562,4 +574,247 @@ h3.tile__title {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ---------- Trang Hỏi đáp (link ẩn) ---------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.faq {
+  max-width: 860px;
+  margin-inline: auto;
+  padding: 0 var(--gutter);
+}
+
+/* Hero trang Hỏi đáp: ảnh trắng đen; khi tải trang, màu nhạt dần sang trắng đen. */
+.hero--mono .hero__img {
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* Dính ngay dưới header; phần đệm trên phủ cả khe sau header để chữ bên dưới không lộ ra. */
+.faq__tools {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin-top: 0;
+  padding: 82px 0 8px;
+  background: var(--bg);
+}
+
+.faq__search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.faq__search:focus-within {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+.faq__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 300;
+  outline: none;
+}
+
+.faq__search input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.faq__nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.faq__nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.faq__nav a:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: var(--fg);
+}
+
+.faq__count {
+  min-height: 1.6em;
+  margin-top: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.faq__group {
+  padding-top: 56px;
+  scroll-margin-top: 250px;
+}
+
+.faq__group-title {
+  margin-bottom: 8px;
+  font-family: var(--heading);
+  font-weight: 300;
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 250px;
+}
+
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  padding: 16px 0;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.faq__item[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.faq__item summary:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.faq__answer {
+  padding: 0 0 24px;
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.faq__answer p + p,
+.faq__answer p + ul,
+.faq__answer ul + p {
+  margin-top: 10px;
+}
+
+.faq__answer ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.faq__answer li + li {
+  margin-top: 4px;
+}
+
+.faq__answer strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.faq__answer a {
+  color: var(--fg);
+  text-underline-offset: 3px;
+}
+
+.faq__answer .no-break {
+  white-space: nowrap;
+}
+
+/* Phần cuối: ảnh trắng đen kín bề ngang, chữ ở phía dưới như hero. */
+.faq__end {
+  position: relative;
+  height: clamp(560px, 90vh, 820px);
+  margin-top: 120px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.faq__end-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  filter: grayscale(1) contrast(1.05);
+}
+
+.faq__end::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(13, 13, 13, 1) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.5) 62%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.faq__end-text-wrap {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.faq__end-title {
+  font-family: var(--heading);
+  font-weight: 300;
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+.faq__end-text {
+  margin-bottom: 8px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.72);
 }

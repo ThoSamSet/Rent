@@ -218,7 +218,11 @@ a:focus-visible {
 
 .tile {
   position: relative;
+  width: 100%;
   aspect-ratio: 2 / 3;
+  /* Không cao hơn phần màn hình dưới header (10px + 56px), để xem hết card trong một lần nhìn. */
+  max-height: max(460px, calc(100vh - 110px));
+  max-height: max(460px, calc(100svh - 110px));
   overflow: hidden;
   isolation: isolate;
   background: #1a1a1a;

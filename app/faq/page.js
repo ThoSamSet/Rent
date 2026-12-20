@@ -42,7 +42,7 @@ export default function FaqPage() {
           <h2 id="faq-end-title" className="faq__end-title">
             Chưa thấy câu bạn cần?
           </h2>
-          <p className="faq__end-text">Nhắn cho tụi mình, Thỏ trả lời hết.</p>
+          <p className="faq__end-text">Liên hệ tụi mình để được tư vấn chi tiết.</p>
           <a href={CONTACT_URL} className="btn" target="_blank" rel="noopener">
             Liên hệ
           </a>

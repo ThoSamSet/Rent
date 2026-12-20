@@ -1,6 +1,6 @@
 import FaqList from '@/components/FaqList';
 import { FAQ_CATEGORIES } from '@/lib/faq';
-import { CONTACT_URL } from '@/lib/site';
+import PageEnd from '@/components/PageEnd';
 
 /** Hidden page: reachable only by a shared link. Not linked from the site, not in the sitemap, not indexed. */
 export const metadata = {
@@ -39,28 +39,7 @@ export default function FaqPage() {
         <FaqList categories={FAQ_CATEGORIES} />
       </div>
 
-      <section className="faq__end" aria-labelledby="faq-end-title">
-        <picture>
-          <source media="(max-width: 700px)" srcSet="/images/faq-end-mobile.webp" width="1080" height="1350" />
-          <img
-            className="faq__end-img"
-            src="/images/faq-end-desktop.webp"
-            alt="Mái lều lớn sáng đèn dây giữa đêm, bên dưới là bàn ghế camping"
-            width="2400"
-            height="1200"
-            loading="lazy"
-          />
-        </picture>
-        <div className="faq__end-text-wrap">
-          <h2 id="faq-end-title" className="faq__end-title">
-            Chưa thấy câu bạn cần?
-          </h2>
-          <p className="faq__end-text">Liên hệ tụi mình để được tư vấn chi tiết.</p>
-          <a href={CONTACT_URL} className="btn" target="_blank" rel="noopener">
-            Liên hệ
-          </a>
-        </div>
-      </section>
+      <PageEnd id="faq-end-title" title="Chưa thấy câu bạn cần?" />
     </>
   );
 }

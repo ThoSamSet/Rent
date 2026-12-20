@@ -7,7 +7,7 @@ const TOP_TILES = [
     title: 'Bãi cắm trại',
     strong: 'Yên tĩnh, thoáng đãng, gần thiên nhiên',
     light: 'Thức giấc cùng tiếng chim và sương sớm.',
-    href: '/bai-cam-trai',
+    href: '/campsites',
   },
   {
     src: '/images/thu-dong.webp',

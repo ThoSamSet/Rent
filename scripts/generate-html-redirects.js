@@ -28,7 +28,13 @@ const OLD_PAGES = [
   'blog/campingsakura2026',
 ];
 
-const redirects = OLD_PAGES.map((page) => ({ file: `${page}.html`, target: '/' }));
+/** Pages that moved to a new address. */
+const MOVED_PAGES = { 'bai-cam-trai': '/campsites' };
+
+const redirects = [
+  ...OLD_PAGES.map((page) => ({ file: `${page}.html`, target: '/' })),
+  ...Object.entries(MOVED_PAGES).map(([page, target]) => ({ file: `${page}.html`, target })),
+];
 
 function html(target) {
   return `<!DOCTYPE html>

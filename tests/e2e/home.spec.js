@@ -54,7 +54,7 @@ test('trang Bãi cắm trại: đủ các phần, ô trang chủ dẫn sang', as
 
   await page.goto('/');
   await page.getByRole('link', { name: /Bãi cắm trại.*Khám phá/ }).click();
-  await expect(page).toHaveURL(/\/bai-cam-trai$/);
+  await expect(page).toHaveURL(/\/campsites$/);
 
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveText('Bãi cắm trại');
@@ -70,6 +70,26 @@ test('trang Bãi cắm trại: đủ các phần, ô trang chủ dẫn sang', as
   await expect(page.locator('img:not([alt])')).toHaveCount(0);
 
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  expect(sitemap).toContain('/bai-cam-trai');
+  expect(sitemap).toContain('/campsites');
   expect(errors).toEqual([]);
+});
+
+test('link cũ /bai-cam-trai chuyển sang /campsites', async ({ page }) => {
+  await page.goto('/bai-cam-trai.html');
+  await expect(page).toHaveURL(/\/campsites$/);
+});
+
+test('trang Điều khoản: có nội dung, ẩn khỏi Google và trang chủ', async ({ page, request }) => {
+  await page.goto('/terms');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('h1')).toHaveText('Điều khoản dịch vụ');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  expect(await page.locator('.terms__section').count()).toBeGreaterThan(8);
+  await page.getByRole('link', { name: 'Đổi lịch và huỷ chuyến' }).click();
+  await expect(page).toHaveURL(/#doi-huy$/);
+
+  await page.goto('/');
+  await expect(page.locator('a[href="/terms"]')).toHaveCount(0);
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).not.toContain('/terms');
 });

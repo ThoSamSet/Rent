@@ -457,10 +457,6 @@ h3.tile__title {
 
 /* ---------- Trang Bãi cắm trại ---------- */
 
-.hero--page {
-  height: clamp(560px, 82vh, 780px);
-}
-
 /* Chữ căn trái ở góc dưới bên trái, thêm lớp tối nhẹ từ bên trái sang. */
 .hero--left::before {
   content: '';
@@ -505,10 +501,61 @@ h3.tile__title {
   stroke-linejoin: round;
 }
 
-/* Link về trang chủ: căn giữa, dưới lưới ảnh. */
-.camp-home {
-  margin-top: 64px;
-  text-align: center;
+/* Bản nằm ngang, kín bề ngang màn hình nhưng thấp (trang Bãi cắm trại). */
+.page-end-band {
+  padding-block: 120px 160px;
+}
+
+.page-end.page-end--band {
+  width: 100%;
+  height: auto;
+  min-height: 360px;
+  max-height: 560px;
+  aspect-ratio: 21 / 9;
+  margin-top: 0;
+}
+
+.page-end--band .page-end__img {
+  object-position: 45% 60%;
+}
+
+.page-end.page-end--band::after {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.page-end--band .page-end__text-wrap {
+  bottom: clamp(28px, 5vw, 56px);
+  gap: 12px;
+}
+
+/* Điện thoại: vẫn nằm ngang (5:4), chữ gọn lại cho vừa khung. */
+@media (max-width: 560px) {
+  .page-end.page-end--band {
+    min-height: 0;
+    aspect-ratio: 5 / 4;
+  }
+
+  .page-end--band .page-end__text-wrap {
+    bottom: 20px;
+    gap: 8px;
+  }
+
+  .page-end--band .page-end__title {
+    font-size: 26px;
+  }
+
+  .page-end--band .page-end__text {
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+}
+
+.page-end__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 28px;
 }
 
 /* Ảnh nội dung: logo nhỏ ở góc dưới bên phải. */
@@ -698,7 +745,7 @@ h3.tile__title {
 }
 
 .camp-gallery {
-  padding-block: 140px 160px;
+  padding-block: 140px 0;
 }
 
 /* 4 cột: m-bien-may 2×2, m-suoi 2 cột, còn lại mỗi ảnh một ô.
@@ -1093,8 +1140,8 @@ h3.tile__title {
   white-space: nowrap;
 }
 
-/* Phần cuối: ảnh trắng đen kín bề ngang, chữ ở phía dưới như hero. */
-.faq__end {
+/* Phần cuối trang (Hỏi đáp, Bãi cắm trại): ảnh trắng đen kín bề ngang, chữ ở phía dưới như hero. */
+.page-end {
   position: relative;
   height: clamp(560px, 90vh, 820px);
   margin-top: 120px;
@@ -1102,7 +1149,7 @@ h3.tile__title {
   isolation: isolate;
 }
 
-.faq__end-img {
+.page-end__img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1112,7 +1159,7 @@ h3.tile__title {
   filter: grayscale(1) contrast(1.05);
 }
 
-.faq__end::after {
+.page-end::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -1120,7 +1167,7 @@ h3.tile__title {
   background: linear-gradient(180deg, rgba(13, 13, 13, 1) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.5) 62%, rgba(0, 0, 0, 0.85) 100%);
 }
 
-.faq__end-text-wrap {
+.page-end__text-wrap {
   position: absolute;
   left: var(--gutter);
   right: var(--gutter);
@@ -1132,14 +1179,120 @@ h3.tile__title {
   text-align: center;
 }
 
-.faq__end-title {
+.page-end__title {
   font-family: var(--heading);
   font-weight: 300;
   font-size: clamp(32px, 4vw, 48px);
 }
 
-.faq__end-text {
+.page-end__text {
   margin-bottom: 8px;
   font-weight: 300;
   color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Trang Điều khoản dịch vụ (link ẩn) ---------- */
+
+.terms {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 120px var(--gutter) 0;
+}
+
+.terms__intro {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.terms__toc {
+  margin-top: 48px;
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+}
+
+.terms__toc ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+
+.terms__toc li {
+  counter-increment: toc;
+}
+
+.terms__toc a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.terms__toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  flex: none;
+  min-width: 22px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.terms__toc a:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.terms__section {
+  padding-top: 72px;
+  scroll-margin-top: 76px;
+}
+
+.terms__title {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-family: var(--heading);
+  font-weight: 300;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.terms__no {
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.terms__item {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.terms__item + .terms__item {
+  margin-top: 14px;
+}
+
+.terms__item ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+.terms__item li + li {
+  margin-top: 6px;
 }

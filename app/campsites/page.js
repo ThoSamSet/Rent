@@ -1,15 +1,15 @@
 import { notoSansJp } from '@/lib/fonts';
+import PageEnd from '@/components/PageEnd';
 
 const IMG = '/images/bai-cam-trai';
-const DESCRIPTION =
-  'Bãi cắm trại ở Nhật: ba kiểu bãi thường gặp và vài chữ nên biết trên biển báo, nội quy.';
+const DESCRIPTION = 'Bãi cắm trại ở Nhật: ba kiểu bãi thường gặp và vài chữ nên biết trên biển báo, nội quy.';
 
 export const metadata = {
   title: 'Bãi cắm trại',
   description: DESCRIPTION,
-  alternates: { canonical: '/bai-cam-trai' },
+  alternates: { canonical: '/campsites' },
   openGraph: {
-    url: '/bai-cam-trai',
+    url: '/campsites',
     title: 'Bãi cắm trại | Camp Nhà Thỏ',
     description: DESCRIPTION,
     images: [
@@ -68,8 +68,8 @@ const WORDS = [
     vi: 'Ô dựng lều',
     text: (
       <>
-        Mỗi nhóm một ô có ranh giới riêng. Còn <span lang="ja">フリーサイト</span> (furī saito) là khu tự do, dựng ở
-        đâu trong phạm vi cho phép.
+        Mỗi nhóm một ô có ranh giới riêng. Còn <span lang="ja">フリーサイト</span> (furī saito) là khu tự do, dựng ở đâu
+        trong phạm vi cho phép.
       </>
     ),
   },
@@ -100,12 +100,44 @@ const WORDS = [
 ];
 
 const GALLERY = [
-  { file: 'm-bien-may', size: 'big', w: 1200, h: 1200, alt: 'Biển mây trải dài dưới chân đồi rừng, một đỉnh núi xa nhô lên giữa trời' },
-  { file: 'm-suoi', size: 'wide', w: 1200, h: 800, alt: 'Nước suối trong vắt chảy qua lòng đá, cỏ dại mọc sát mép nước' },
-  { file: 'm-bai-co', w: 1200, h: 800, alt: 'Những chiếc lều nhiều màu và xe kéo đồ trên bãi cỏ, cây lớn phía sau' },
-  { file: 'm-leu-cay', w: 1200, h: 800, alt: 'Mái tarp căng trên bãi cỏ dốc nhẹ, hàng cây xanh và trời nhiều mây' },
-  { file: 'm-ngua', w: 1200, h: 800, alt: 'Một con bò nâu gặm cỏ trên đồng cỏ cao, sương mù phủ phía sau' },
-  { file: 'm-dem', w: 1200, h: 800, alt: 'Lều mái vòm sáng đèn giữa đêm tối, bên trong có bàn ghế và bếp' },
+  {
+    file: 'm-bien-may',
+    size: 'big',
+    w: 1200,
+    h: 1200,
+    alt: 'Biển mây trải dài dưới chân đồi rừng, một đỉnh núi xa nhô lên giữa trời',
+  },
+  {
+    file: 'm-suoi',
+    size: 'wide',
+    w: 1200,
+    h: 800,
+    alt: 'Nước suối trong vắt chảy qua lòng đá, cỏ dại mọc sát mép nước',
+  },
+  {
+    file: 'm-bai-co',
+    w: 1200,
+    h: 800,
+    alt: 'Những chiếc lều nhiều màu và xe kéo đồ trên bãi cỏ, cây lớn phía sau',
+  },
+  {
+    file: 'm-leu-cay',
+    w: 1200,
+    h: 800,
+    alt: 'Mái tarp căng trên bãi cỏ dốc nhẹ, hàng cây xanh và trời nhiều mây',
+  },
+  {
+    file: 'm-ngua',
+    w: 1200,
+    h: 800,
+    alt: 'Một con bò nâu gặm cỏ trên đồng cỏ cao, sương mù phủ phía sau',
+  },
+  {
+    file: 'm-dem',
+    w: 1200,
+    h: 800,
+    alt: 'Lều mái vòm sáng đèn giữa đêm tối, bên trong có bàn ghế và bếp',
+  },
 ];
 
 /** Ảnh nội dung có logo nhỏ đè ở góc dưới bên phải. */
@@ -121,7 +153,7 @@ function Photo({ src, alt, width, height, className = '' }) {
 export default function CampgroundsPage() {
   return (
     <div className={notoSansJp.variable}>
-      <section className="hero hero--page hero--left" aria-labelledby="camp-title">
+      <section className="hero hero--left" aria-labelledby="camp-title">
         <picture>
           <source media="(max-width: 700px)" srcSet={`${IMG}/hero-mobile.webp`} width="1080" height="1920" />
           <img
@@ -216,15 +248,9 @@ export default function CampgroundsPage() {
             <p className="camp-note">Ảnh chụp từ các chuyến đi.</p>
           </div>
         </div>
-        <p className="camp-home">
-          <a href="/" className="text-link">
-            <svg className="text-link__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" />
-            </svg>
-            Về trang chủ
-          </a>
-        </p>
       </section>
+
+      <PageEnd id="camp-end-title" title="Chưa tìm thấy bãi ưng ý?" />
     </div>
   );
 }

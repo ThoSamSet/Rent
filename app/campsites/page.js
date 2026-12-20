@@ -1,5 +1,6 @@
 import { notoSansJp } from '@/lib/fonts';
 import PageEnd from '@/components/PageEnd';
+import { ExploreGallery, ExploreHero, ExploreRows, ExploreWords } from '@/components/Explore';
 
 const IMG = '/images/bai-cam-trai';
 const DESCRIPTION = 'Bãi cắm trại ở Nhật: ba kiểu bãi thường gặp và vài chữ nên biết trên biển báo, nội quy.';
@@ -140,38 +141,16 @@ const GALLERY = [
   },
 ];
 
-/** Ảnh nội dung có logo nhỏ đè ở góc dưới bên phải. */
-function Photo({ src, alt, width, height, className = '' }) {
-  return (
-    <div className={`photo ${className}`}>
-      <img className="photo__img" src={src} alt={alt} width={width} height={height} loading="lazy" />
-      <img className="photo__mark" src="/images/logo-ngang-white.png" alt="" width="800" height="191" loading="lazy" />
-    </div>
-  );
-}
-
 export default function CampgroundsPage() {
   return (
     <div className={notoSansJp.variable}>
-      <section className="hero hero--left" aria-labelledby="camp-title">
-        <picture>
-          <source media="(max-width: 700px)" srcSet={`${IMG}/hero-mobile.webp`} width="1080" height="1920" />
-          <img
-            className="hero__img"
-            src={`${IMG}/hero-desktop.webp`}
-            alt="Nhiều chiếc lều và mái che dựng trên bãi cỏ rộng, núi rừng phủ mây phía sau"
-            width="2400"
-            height="1350"
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="hero__text">
-          <h1 id="camp-title" className="hero__title">
-            Bãi cắm trại
-          </h1>
-          <p className="hero__sub">Yên tĩnh, thoáng đãng, gần thiên nhiên</p>
-        </div>
-      </section>
+      <ExploreHero
+        id="camp-title"
+        img={IMG}
+        alt="Nhiều chiếc lều và mái che dựng trên bãi cỏ rộng, núi rừng phủ mây phía sau"
+        title="Bãi cắm trại"
+        sub="Yên tĩnh, thoáng đãng, gần thiên nhiên"
+      />
 
       <p className="camp-intro reveal">
         Ở Nhật, bãi cắm trại (<span lang="ja">キャンプ場</span>, kyanpujō) là khu đất được chia riêng cho việc dựng lều,
@@ -195,58 +174,11 @@ export default function CampgroundsPage() {
         <p className="camp-note">Vị trí mang tính tham khảo.</p>
       </section>
 
-      <section className="wrap camp-kinds" aria-label="Ba kiểu bãi">
-        {KINDS.map((kind) => (
-          <article key={kind.no} className="camp-kind">
-            <Photo className="camp-kind__photo" src={kind.src} alt={kind.alt} width="1800" height="1200" />
-            <div className="camp-kind__text">
-              <p className="camp-kind__no">{kind.no}</p>
-              <h2 className="camp-heading">{kind.title}</h2>
-              <p className="camp-kind__lead">{kind.lead}</p>
-              <p className="camp-kind__note">{kind.note}</p>
-            </div>
-          </article>
-        ))}
-      </section>
+      <ExploreRows label="Ba kiểu bãi" rows={KINDS} />
 
-      <section className="camp-words" aria-labelledby="words-title">
-        <div className="wrap">
-          <h2 id="words-title" className="camp-heading">
-            Vài từ nên biết
-          </h2>
-          <p className="camp-sub">Những chữ thường gặp trên biển báo và nội quy ở bãi cắm trại.</p>
-          <dl className="camp-words__grid">
-            {WORDS.map((word) => (
-              <div key={word.jp} className="camp-word">
-                <dt>
-                  <span className="camp-word__jp" lang="ja">
-                    {word.jp}
-                  </span>
-                  <span className="camp-word__read">{word.read}</span>
-                  <span className="camp-word__vi">{word.vi}</span>
-                </dt>
-                <dd className="camp-word__text">{word.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <ExploreWords sub="Những chữ thường gặp trên biển báo và nội quy ở bãi cắm trại." words={WORDS} />
 
-      <section className="wrap camp-gallery" aria-label="Ảnh từ các chuyến đi">
-        <div className="camp-gallery__grid">
-          {GALLERY.map((item) => (
-            <Photo
-              key={item.file}
-              className={item.size ? `camp-gallery__item--${item.size}` : ''}
-              src={`${IMG}/${item.file}.webp`}
-              alt={item.alt}
-              width={item.w}
-              height={item.h}
-            />
-          ))}
-        </div>
-        <p className="camp-note camp-gallery__foot">Ảnh chụp từ các chuyến đi.</p>
-      </section>
+      <ExploreGallery img={IMG} items={GALLERY} />
 
       <PageEnd id="camp-end-title" title="Chưa tìm thấy bãi ưng ý?" />
     </div>

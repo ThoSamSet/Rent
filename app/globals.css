@@ -474,6 +474,9 @@ h3.tile__title {
 .hero--left .hero__title {
   margin-top: 0;
   text-transform: uppercase;
+  /* Tiêu đề dài (LỀU – THE SHELTER) được xuống dòng trên điện thoại thay vì tràn mép. */
+  white-space: normal;
+  text-wrap: balance;
 }
 
 .text-link {
@@ -780,6 +783,11 @@ h3.tile__title {
 .camp-gallery__item--big {
   grid-column: span 2;
   grid-row: span 3;
+}
+
+.camp-gallery__item--square {
+  grid-column: span 2;
+  grid-row: span 2;
 }
 
 .camp-gallery__item--wide {

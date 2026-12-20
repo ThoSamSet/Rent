@@ -74,6 +74,43 @@ test('trang Bãi cắm trại: đủ các phần, ô trang chủ dẫn sang', as
   expect(errors).toEqual([]);
 });
 
+test('trang Lều – The Shelter: đủ các phần, ô trang chủ dẫn sang, lưới ảnh kín', async ({ page, request }) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+
+  await page.goto('/');
+  await page.getByRole('link', { name: /Lều – The Shelter.*Khám phá/ }).click();
+  await expect(page).toHaveURL(/\/the-shelter$/);
+
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('h1')).toHaveText('Lều – The Shelter');
+  for (const title of ['Lều hai phòng', 'Tarp', 'Phòng ngủ', 'Ánh sáng và sưởi', 'Vài từ nên biết']) {
+    await expect(page.getByRole('heading', { name: title, exact: true })).toBeAttached();
+  }
+  await expect(page.locator('.camp-map')).toHaveCount(0);
+  await expect(page.locator('.camp-kind__no').first()).toHaveText('01 · NGOẠI THẤT');
+  await expect(page.locator('.camp-word')).toHaveCount(6);
+  await expect(page.locator('.photo')).toHaveCount(11);
+  await expect(page.locator('.photo__mark')).toHaveCount(11);
+  await expect(page.locator('.hero .photo__mark')).toHaveCount(0);
+  await expect(page.locator('.camp-word__jp').first()).toHaveCSS('font-family', /Noto Sans JP/);
+  await expect(page.locator('img:not([alt])')).toHaveCount(0);
+
+  // Lưới ảnh kín: 7 ảnh chiếm vừa đủ 12 ô (4 × 3 trên máy tính, 2 × 6 trên điện thoại).
+  const fill = await page.locator('.camp-gallery__grid').evaluate((el) => {
+    const style = getComputedStyle(el);
+    return {
+      cols: style.gridTemplateColumns.split(' ').length,
+      rows: style.gridTemplateRows.split(' ').length,
+    };
+  });
+  expect(fill.rows * fill.cols).toBe(12);
+
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toContain('/the-shelter');
+  expect(errors).toEqual([]);
+});
+
 test('link cũ /bai-cam-trai chuyển sang /campsites', async ({ page }) => {
   await page.goto('/bai-cam-trai.html');
   await expect(page).toHaveURL(/\/campsites$/);

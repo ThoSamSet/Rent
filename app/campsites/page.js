@@ -244,10 +244,8 @@ export default function CampgroundsPage() {
               height={item.h}
             />
           ))}
-          <div className="camp-gallery__foot">
-            <p className="camp-note">Ảnh chụp từ các chuyến đi.</p>
-          </div>
         </div>
+        <p className="camp-note camp-gallery__foot">Ảnh chụp từ các chuyến đi.</p>
       </section>
 
       <PageEnd id="camp-end-title" title="Chưa tìm thấy bãi ưng ý?" />

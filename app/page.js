@@ -7,6 +7,7 @@ const TOP_TILES = [
     title: 'Bãi cắm trại',
     strong: 'Yên tĩnh, thoáng đãng, gần thiên nhiên',
     light: 'Thức giấc cùng tiếng chim và sương sớm.',
+    href: '/bai-cam-trai',
   },
   {
     src: '/images/thu-dong.webp',
@@ -48,6 +49,7 @@ function TileText({ item, Heading }) {
       <Heading className="tile__title">{item.title}</Heading>
       <p className="tile__strong">{item.strong}</p>
       <p className="tile__light">{item.light}</p>
+      {item.href && <span className="tile__more">Khám phá</span>}
     </div>
   );
 }
@@ -82,12 +84,23 @@ export default function HomePage() {
       </section>
 
       <section className="wrap tiles tiles--top" aria-label="Bãi cắm trại và lều">
-        {TOP_TILES.map((item) => (
-          <article key={item.title} className="tile tile--bottom">
-            <TileImage item={item} />
-            <TileText item={item} Heading="h2" />
-          </article>
-        ))}
+        {TOP_TILES.map((item) => {
+          const content = (
+            <>
+              <TileImage item={item} />
+              <TileText item={item} Heading="h2" />
+            </>
+          );
+          return item.href ? (
+            <a key={item.title} href={item.href} className="tile tile--bottom tile--link">
+              {content}
+            </a>
+          ) : (
+            <article key={item.title} className="tile tile--bottom">
+              {content}
+            </article>
+          );
+        })}
       </section>
 
       <section className="manifesto" aria-labelledby="manifesto-title">

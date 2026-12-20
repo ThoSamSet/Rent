@@ -47,3 +47,29 @@ test('trang Hỏi đáp: có nội dung, ẩn khỏi Google và trang chủ', as
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).not.toContain('faq');
 });
+
+test('trang Bãi cắm trại: đủ các phần, ô trang chủ dẫn sang', async ({ page, request }) => {
+  const errors = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+
+  await page.goto('/');
+  await page.getByRole('link', { name: /Bãi cắm trại.*Khám phá/ }).click();
+  await expect(page).toHaveURL(/\/bai-cam-trai$/);
+
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('h1')).toHaveText('Bãi cắm trại');
+  for (const title of ['Khu vực', 'Ven hồ', 'Cao nguyên', 'Rừng và suối', 'Vài từ nên biết']) {
+    await expect(page.getByRole('heading', { name: title })).toBeAttached();
+  }
+  await expect(page.locator('.camp-word')).toHaveCount(6);
+  await expect(page.locator('.photo')).toHaveCount(9);
+  await expect(page.locator('.photo__mark')).toHaveCount(9);
+  await expect(page.locator('.hero .photo__mark')).toHaveCount(0);
+  await expect(page.locator('.camp-word__jp').first()).toHaveCSS('font-family', /Noto Sans JP/);
+  await expect(page.getByRole('link', { name: 'Về trang chủ', exact: true })).toHaveAttribute('href', '/');
+  await expect(page.locator('img:not([alt])')).toHaveCount(0);
+
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toContain('/bai-cam-trai');
+  expect(errors).toEqual([]);
+});

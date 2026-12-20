@@ -455,6 +455,331 @@ h3.tile__title {
   color: rgba(255, 255, 255, 0.72);
 }
 
+/* ---------- Trang Bãi cắm trại ---------- */
+
+.hero--page {
+  height: clamp(560px, 82vh, 780px);
+}
+
+/* Chữ căn trái ở góc dưới bên trái, thêm lớp tối nhẹ từ bên trái sang. */
+.hero--left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.2) 45%, rgba(0, 0, 0, 0) 70%);
+}
+
+.hero--left .hero__text {
+  bottom: 88px;
+  text-align: left;
+}
+
+.hero--left .hero__title {
+  margin-top: 0;
+  text-transform: uppercase;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.text-link__icon {
+  flex: none;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Link về trang chủ: căn giữa, dưới lưới ảnh. */
+.camp-home {
+  margin-top: 64px;
+  text-align: center;
+}
+
+/* Ảnh nội dung: logo nhỏ ở góc dưới bên phải. */
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo__mark {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: auto;
+  height: 16px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.camp-intro {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 120px var(--gutter) 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+[lang='ja'] {
+  font-family: var(--font-jp), 'Noto Sans JP', sans-serif;
+}
+
+.camp-heading {
+  font-family: var(--heading);
+  font-weight: 300;
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.camp-sub {
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.camp-note {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.camp-map {
+  padding-top: 140px;
+  text-align: center;
+}
+
+.camp-map__img {
+  width: 100%;
+  margin-top: 48px;
+  border: 1px solid var(--line);
+}
+
+.camp-map .camp-note {
+  margin-top: 14px;
+}
+
+.camp-kinds {
+  display: grid;
+  gap: 120px;
+  padding-block: 160px;
+}
+
+.camp-kind {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.camp-kind:nth-child(even) .camp-kind__photo {
+  order: 2;
+}
+
+.camp-kind__photo {
+  aspect-ratio: 3 / 2;
+}
+
+.camp-kind__no {
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.camp-kind__lead {
+  margin-top: 22px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.camp-kind__note {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 760px) {
+  .camp-kinds {
+    gap: 80px;
+    padding-block: 120px;
+  }
+
+  .camp-kind {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .camp-kind:nth-child(even) .camp-kind__photo {
+    order: 0;
+  }
+}
+
+.camp-words {
+  padding-block: 120px;
+  background: #141414;
+}
+
+.camp-words__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1px;
+  margin: 56px 0 0;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.camp-word {
+  padding: 32px 28px 36px;
+  background: #141414;
+}
+
+.camp-word dt {
+  display: flex;
+  flex-direction: column;
+}
+
+.camp-word__jp {
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.camp-word__read {
+  margin-top: 6px;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.camp-word__vi {
+  margin-top: 18px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.camp-word__text {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.camp-gallery {
+  padding-block: 140px 160px;
+}
+
+/* 4 cột: m-bien-may 2×2, m-suoi 2 cột, còn lại mỗi ảnh một ô.
+   Mỗi hàng cao bằng 2/3 bề ngang một cột, để ô đơn giữ khung 3:2.
+   Hai ô thừa ở hàng cuối dành cho chú thích. */
+.camp-gallery {
+  container-type: inline-size;
+}
+
+.camp-gallery__grid {
+  --row: calc((100cqi - 36px) / 4 * 2 / 3);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, var(--row));
+  gap: 12px;
+}
+
+.camp-gallery__grid .photo__img {
+  position: absolute;
+  inset: 0;
+}
+
+.camp-gallery__item--big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.camp-gallery__item--wide {
+  grid-column: span 2;
+}
+
+.camp-gallery__foot {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding-left: 4px;
+}
+
+@media (max-width: 700px) {
+  .camp-gallery__grid {
+    --row: calc((100cqi - 8px) / 2 * 2 / 3);
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(5, var(--row)) auto;
+    gap: 8px;
+  }
+
+  .camp-gallery__foot {
+    padding: 16px 0 0;
+  }
+}
+
+/* Ô Bãi cắm trại ở trang chủ: cả ô là link. */
+.tile--link {
+  display: block;
+  text-decoration: none;
+}
+
+.tile__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+.tile--link:hover .tile__more {
+  text-decoration-thickness: 2px;
+}
+
+.tile--link:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+}
+
 /* ---------- Chuyển động (chỉ khi máy không bật giảm chuyển động) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {

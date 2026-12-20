@@ -37,8 +37,21 @@ export default function FaqPage() {
 
       <div className="faq">
         <FaqList categories={FAQ_CATEGORIES} />
+      </div>
 
-        <section className="faq__end" aria-labelledby="faq-end-title">
+      <section className="faq__end" aria-labelledby="faq-end-title">
+        <picture>
+          <source media="(max-width: 700px)" srcSet="/images/faq-end-mobile.webp" width="1080" height="1350" />
+          <img
+            className="faq__end-img"
+            src="/images/faq-end-desktop.webp"
+            alt="Mái lều lớn sáng đèn dây giữa đêm, bên dưới là bàn ghế camping"
+            width="2400"
+            height="1200"
+            loading="lazy"
+          />
+        </picture>
+        <div className="faq__end-text-wrap">
           <h2 id="faq-end-title" className="faq__end-title">
             Chưa thấy câu bạn cần?
           </h2>
@@ -46,8 +59,8 @@ export default function FaqPage() {
           <a href={CONTACT_URL} className="btn" target="_blank" rel="noopener">
             Liên hệ
           </a>
-        </section>
-      </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -645,6 +645,11 @@ h3.tile__title {
   gap: clamp(32px, 5vw, 72px);
 }
 
+/* Hàng chẵn đổi bên, ảnh vẫn nằm ở cột rộng để ba ảnh bằng nhau. */
+.camp-kind:nth-child(even) {
+  grid-template-columns: 5fr 7fr;
+}
+
 .camp-kind:nth-child(even) .camp-kind__photo {
   order: 2;
 }
@@ -682,7 +687,8 @@ h3.tile__title {
     padding-block: 120px;
   }
 
-  .camp-kind {
+  .camp-kind,
+  .camp-kind:nth-child(even) {
     grid-template-columns: 1fr;
     gap: 28px;
   }
@@ -748,19 +754,22 @@ h3.tile__title {
   padding-block: 140px 0;
 }
 
-/* 4 cột: m-bien-may 2×2, m-suoi 2 cột, còn lại mỗi ảnh một ô.
-   Mỗi hàng cao bằng 2/3 bề ngang một cột, để ô đơn giữ khung 3:2.
-   Hai ô thừa ở hàng cuối dành cho chú thích. */
+/* Lưới ảnh kín, không có ô trống ở mọi bề ngang.
+   Máy tính 4 cột × 3 hàng: m-bien-may 2 cột × 3 hàng bên trái, m-suoi 2 cột ở hàng đầu bên phải,
+   4 ảnh còn lại xếp 2 × 2 bên dưới. Điện thoại 2 cột: m-bien-may 3 hàng, m-suoi 1 hàng, 4 ảnh còn lại 2 hàng.
+   Mỗi hàng cao bằng 2/3 bề ngang một cột, để ô đơn giữ khung 3:2. */
 .camp-gallery {
   container-type: inline-size;
 }
 
 .camp-gallery__grid {
-  --row: calc((100cqi - 36px) / 4 * 2 / 3);
+  --gap: 12px;
+  --row: calc((100cqi - 3 * var(--gap)) / 4 * 2 / 3);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(3, var(--row));
-  gap: 12px;
+  grid-auto-rows: var(--row);
+  grid-auto-flow: dense;
+  gap: var(--gap);
 }
 
 .camp-gallery__grid .photo__img {
@@ -770,7 +779,7 @@ h3.tile__title {
 
 .camp-gallery__item--big {
   grid-column: span 2;
-  grid-row: span 2;
+  grid-row: span 3;
 }
 
 .camp-gallery__item--wide {
@@ -778,24 +787,14 @@ h3.tile__title {
 }
 
 .camp-gallery__foot {
-  grid-column: span 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  padding-left: 4px;
+  margin-top: 16px;
 }
 
 @media (max-width: 700px) {
   .camp-gallery__grid {
-    --row: calc((100cqi - 8px) / 2 * 2 / 3);
+    --gap: 8px;
+    --row: calc((100cqi - var(--gap)) / 2 * 2 / 3);
     grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(5, var(--row)) auto;
-    gap: 8px;
-  }
-
-  .camp-gallery__foot {
-    padding: 16px 0 0;
   }
 }
 

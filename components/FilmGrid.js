@@ -4,12 +4,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 /**
- * Lưới bento trang /film (như web cũ). Bấm một ảnh để phóng to (không cắt), các ảnh khác
- * thu thành dải ảnh nhỏ; bấm lại hoặc nhấn Esc để trở về. Khi đang phóng to: nút trái/phải,
- * phím mũi tên hoặc vuốt ngang để sang ảnh khác.
- * @param {{ photos: { src: string; alt: string; caption: string }[] }} props
- */
-/**
  * Kích thước từng ô để lưới bento luôn kín, không có ô trống ở hàng cuối.
  * Máy tính (12 cột), nhóm 5 ảnh = 3 hàng: một ảnh lớn 8×2 + một ảnh đứng 4×2 (đổi bên mỗi nhóm), rồi ba ảnh nhỏ 4×1.
  *   Nhóm cuối thiếu: 1 ảnh → kín bề ngang 12×3; 2 ảnh → lớn + đứng; 3 ảnh → ba ảnh nhỏ; 4 ảnh → ba nhỏ + một kín bề ngang.
@@ -40,43 +34,57 @@ function sizeClass(index, total) {
   return `film-grid__item--d-${d} film-grid__item--m-${m}`;
 }
 
-/** Số cột dải ảnh nhỏ: ưu tiên số chia hết số ảnh nhỏ để hàng cuối không hở. */
-function thumbCols(count, options) {
-  return options.find((cols) => count % cols === 0) ?? options[0];
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Chạy cập nhật trong view transition nếu trình duyệt có, không thì cập nhật ngay. */
+function withTransition(update) {
+  if (typeof document.startViewTransition === 'function' && !reduceMotion()) {
+    document.startViewTransition(() => flushSync(update));
+  } else {
+    update();
+  }
 }
 
-/** Ô nhỏ cuối cùng giãn ra lấp phần còn lại của hàng cuối (khi số ảnh không chia hết). */
-function lastSpan(count, cols) {
-  const left = count % cols;
-  return left === 0 ? 1 : cols - left + 1;
-}
-
+/**
+ * Lưới bento trang /film (như web cũ). Bấm một ảnh để phóng to (không cắt) vào khung xem lớn,
+ * bên dưới là dải ảnh nhỏ đủ mọi ảnh theo thứ tự cố định; bấm lại hoặc nhấn Esc để trở về.
+ * Khi đang phóng to: nút trái/phải, phím mũi tên, vuốt ngang hoặc bấm ảnh nhỏ để sang ảnh khác.
+ *
+ * Hiệu ứng: lúc phóng to / thu nhỏ, ảnh bay giữa ô của nó trong lưới và khung lớn (tên film-N).
+ * Lúc chuyển ảnh, khung lớn mang tên chung film-stage nên chỉ mờ chéo tại chỗ. Dải ảnh nhỏ không
+ * có tên hiệu ứng và không đổi thứ tự, nên đứng yên. (Trước đây ảnh đang xem bị rút khỏi dải:
+ * đi vòng ảnh 1 ↔ ảnh cuối làm cả dải dịch một ô và mọi ảnh nhỏ bay loạn.)
+ * @param {{ photos: { src: string; alt: string; caption: string }[] }} props
+ */
 export default function FilmGrid({ photos }) {
   const [active, setActive] = useState(null);
-  const gridRef = useRef(null);
-  const navRef = useRef(null); // nút vừa bấm ('prev' | 'next'), để giữ focus sau khi đổi ảnh
+  const [navMode, setNavMode] = useState(false); // đang chuyển ảnh trong khung lớn
+  const stageRef = useRef(null);
+  const stripRef = useRef(null);
   const touchRef = useRef(null); // điểm bắt đầu vuốt
   const swipedRef = useRef(false); // vừa vuốt xong thì bỏ qua cú bấm đi kèm
+  const count = photos.length;
 
-  const change = useCallback((next) => {
-    const apply = () => setActive(next);
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (typeof document.startViewTransition === 'function' && !reduce) {
-      document.startViewTransition(() => flushSync(apply));
-    } else {
-      apply();
-    }
+  // Phóng to / thu nhỏ: ảnh bay giữa lưới và khung lớn.
+  const zoom = useCallback((next) => {
+    flushSync(() => setNavMode(false));
+    withTransition(() => setActive(next));
+  }, []);
+
+  // Sang ảnh khác trong khung lớn: chỉ mờ chéo, dải ảnh nhỏ đứng yên.
+  const goTo = useCallback((next) => {
+    flushSync(() => setNavMode(true));
+    withTransition(() => setActive(next));
   }, []);
 
   // Sang ảnh bên trái (-1) hoặc bên phải (+1), đi vòng ở hai đầu.
   const step = useCallback(
     (dir) => {
-      if (active === null) {
-        return;
+      if (active !== null) {
+        goTo((active + dir + count) % count);
       }
-      change((active + dir + photos.length) % photos.length);
     },
-    [active, change, photos.length],
+    [active, count, goTo],
   );
 
   useEffect(() => {
@@ -85,7 +93,7 @@ export default function FilmGrid({ photos }) {
     }
     const onKey = (event) => {
       if (event.key === 'Escape') {
-        change(null);
+        zoom(null);
       } else if (event.key === 'ArrowLeft') {
         event.preventDefault();
         step(-1);
@@ -96,25 +104,32 @@ export default function FilmGrid({ photos }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [active, change, step]);
+  }, [active, step, zoom]);
 
-  // Đưa ảnh đang phóng to lên ngay dưới header khi lưới đã xếp xong.
+  // Mới phóng to: đưa khung lớn lên ngay dưới header khi lưới đã xếp xong.
+  const isOpen = active !== null;
   useEffect(() => {
-    if (active === null) {
+    if (!isOpen) {
       return undefined;
     }
-    if (navRef.current) {
-      gridRef.current?.querySelector(`.is-active .film-nav--${navRef.current}`)?.focus({ preventScroll: true });
-      navRef.current = null;
-    }
     const timer = window.setTimeout(() => {
-      const item = gridRef.current?.children[active];
-      if (item) {
-        const top = item.getBoundingClientRect().top + window.scrollY - 76;
+      const stage = stageRef.current;
+      if (stage) {
+        const top = stage.getBoundingClientRect().top + window.scrollY - 76;
         window.scrollTo({ top, behavior: 'smooth' });
       }
     }, 450);
     return () => window.clearTimeout(timer);
+  }, [isOpen]);
+
+  // Giữ ảnh nhỏ đang xem ở giữa dải (chỉ cuộn ngang trong dải, không cuộn trang).
+  useEffect(() => {
+    const strip = stripRef.current;
+    const thumb = active === null ? null : strip?.children[active];
+    if (strip && thumb) {
+      const left = thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2;
+      strip.scrollTo({ left, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    }
   }, [active]);
 
   const onTouchStart = (event) => {
@@ -141,104 +156,111 @@ export default function FilmGrid({ photos }) {
     }
   };
 
-  const thumbs = photos.length - 1;
-  const colsM = thumbCols(thumbs, [4, 3, 5]);
-  const colsD = thumbCols(thumbs, [8, 6, 7, 9]);
-  const lastThumb = active === photos.length - 1 ? photos.length - 2 : photos.length - 1;
-  const focusStyle = active === null ? undefined : { '--cols-m': colsM, '--cols-d': colsD };
-  const lastStyle = { '--span-m': lastSpan(thumbs, colsM), '--span-d': lastSpan(thumbs, colsD) };
-
-  return (
-    <>
-      <ul ref={gridRef} className={`film-grid${active === null ? '' : ' is-focus'}`} style={focusStyle}>
-        {photos.map((photo, index) => {
-          const isActive = active === index;
-          return (
-            <li
-              key={photo.src}
-              className={`film-grid__item ${sizeClass(index, photos.length)}${isActive ? ' is-active' : ''}${active !== null && index === lastThumb ? ' is-last' : ''}`}
-              style={{
-                viewTransitionName: `film-${index}`,
-                ...(active !== null && index === lastThumb ? lastStyle : {}),
+  if (active === null) {
+    return (
+      <ul className="film-grid">
+        {photos.map((photo, index) => (
+          <li
+            key={photo.src}
+            className={`film-grid__item ${sizeClass(index, count)}`}
+            style={{ viewTransitionName: `film-${index}` }}
+          >
+            <figure
+              className="film-photo"
+              role="button"
+              tabIndex={0}
+              aria-label={`${photo.caption} — bấm để phóng to`}
+              onClick={() => zoom(index)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  zoom(index);
+                }
               }}
             >
-              <div className="film-grid__frame">
-                <figure
-                  className="film-photo"
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={isActive}
-                  aria-label={isActive ? `${photo.caption} — bấm để thu nhỏ` : `${photo.caption} — bấm để phóng to`}
-                  onClick={() => {
-                    if (!swipedRef.current) {
-                      change(isActive ? null : index);
-                    }
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault();
-                      change(isActive ? null : index);
-                    }
-                  }}
-                  onTouchStart={isActive ? onTouchStart : undefined}
-                  onTouchEnd={isActive ? onTouchEnd : undefined}
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading={index < 2 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    width="1600"
-                    height="900"
-                    draggable="false"
-                  />
-                  <figcaption>
-                    {photo.caption}
-                    {isActive && (
-                      <span className="film-photo__count">
-                        {index + 1} / {photos.length}
-                      </span>
-                    )}
-                  </figcaption>
-                </figure>
-                {isActive && (
-                  <>
-                    <button
-                      type="button"
-                      className="film-nav film-nav--prev"
-                      aria-label="Ảnh trước"
-                      onClick={() => {
-                        navRef.current = 'prev';
-                        step(-1);
-                      }}
-                    >
-                      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                        <path d="M15 5l-7 7 7 7" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      className="film-nav film-nav--next"
-                      aria-label="Ảnh sau"
-                      onClick={() => {
-                        navRef.current = 'next';
-                        step(1);
-                      }}
-                    >
-                      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                        <path d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
-                  </>
-                )}
-              </div>
-            </li>
-          );
-        })}
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading={index < 2 ? 'eager' : 'lazy'}
+                decoding="async"
+                width="1600"
+                height="900"
+              />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
       </ul>
+    );
+  }
+
+  const photo = photos[active];
+
+  return (
+    <div className="film-viewer">
+      <div
+        ref={stageRef}
+        className="film-viewer__stage"
+        style={{ viewTransitionName: navMode ? 'film-stage' : `film-${active}` }}
+      >
+        <figure
+          className="film-photo"
+          role="button"
+          tabIndex={0}
+          aria-label={`${photo.caption} — bấm để thu nhỏ`}
+          onClick={() => {
+            if (!swipedRef.current) {
+              zoom(null);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              zoom(null);
+            }
+          }}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+        >
+          <img key={photo.src} src={photo.src} alt={photo.alt} width="1600" height="900" draggable="false" />
+          <figcaption>
+            {photo.caption}
+            <span className="film-photo__count">
+              {active + 1} / {count}
+            </span>
+          </figcaption>
+        </figure>
+        <button type="button" className="film-nav film-nav--prev" aria-label="Ảnh trước" onClick={() => step(-1)}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <button type="button" className="film-nav film-nav--next" aria-label="Ảnh sau" onClick={() => step(1)}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <ul ref={stripRef} className="film-strip" aria-label="Chọn ảnh">
+        {photos.map((item, index) => (
+          <li key={item.src}>
+            <button
+              type="button"
+              className={`film-strip__thumb${index === active ? ' is-current' : ''}`}
+              aria-label={item.caption}
+              aria-current={index === active ? 'true' : undefined}
+              onClick={() => (index === active ? zoom(null) : goTo(index))}
+            >
+              <img src={item.src} alt="" width="1600" height="900" loading="lazy" decoding="async" />
+            </button>
+          </li>
+        ))}
+      </ul>
+
       <p className="visually-hidden" aria-live="polite">
-        {active === null ? '' : `Ảnh ${active + 1} trên ${photos.length}: ${photos[active].caption}`}
+        {`Ảnh ${active + 1} trên ${count}: ${photo.caption}`}
       </p>
-    </>
+    </div>
   );
 }

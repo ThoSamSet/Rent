@@ -1485,11 +1485,6 @@ h3.tile__title {
   min-height: 0;
 }
 
-.film-grid__frame {
-  position: relative;
-  height: 100%;
-}
-
 .film-grid .film-photo {
   cursor: zoom-in;
 }
@@ -1549,45 +1544,22 @@ h3.tile__title {
   }
 }
 
-/* Bấm một ảnh: ảnh đó phóng to không cắt, các ảnh khác thu thành dải ảnh nhỏ khung 16:9.
-   Số cột (--cols-m, --cols-d) do FilmGrid.js chọn; ô nhỏ cuối giãn ra nếu hàng cuối còn thiếu, nên không hở. */
-.film-grid.is-focus {
-  --cols: var(--cols-m, 3);
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  grid-template-rows: auto;
-  grid-auto-rows: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols) * 9 / 16);
+/* Bấm một ảnh: khung xem lớn (ảnh không cắt) và dải ảnh nhỏ cuộn ngang bên dưới,
+   đủ mọi ảnh theo thứ tự cố định nên không có ô trống và không đổi chỗ khi chuyển ảnh. */
+.film-viewer {
+  display: grid;
+  gap: 12px;
 }
 
-.film-grid.is-focus .film-grid__item {
-  grid-column: span 1;
-  grid-row: auto;
-}
-
-.film-grid.is-focus .film-grid__item.is-last {
-  grid-column: span var(--span-m, 1);
-}
-
-.film-grid.is-focus .film-photo img {
-  transform: none;
-}
-
-.film-grid.is-focus figcaption {
-  display: none;
-}
-
-.film-grid.is-focus .film-grid__item.is-active {
-  grid-column: 1 / -1;
-  order: -1;
-}
-
-.film-grid.is-focus .is-active .film-grid__frame {
-  /* Vừa trọn ảnh trong khoảng giữa header và đáy màn hình. */
-  width: min(100%, calc((100vh - 116px) * 16 / 9));
-  height: auto;
+.film-viewer__stage {
+  position: relative;
+  /* Vừa trọn ảnh trong khoảng giữa header và đáy màn hình, chừa chỗ cho dải ảnh nhỏ. */
+  width: min(100%, calc((100vh - 200px) * 16 / 9));
+  width: min(100%, calc((100svh - 200px) * 16 / 9));
   margin-inline: auto;
 }
 
-.film-grid.is-focus .is-active .film-photo {
+.film-viewer__stage .film-photo {
   height: auto;
   aspect-ratio: 16 / 9;
   cursor: zoom-out;
@@ -1598,11 +1570,78 @@ h3.tile__title {
   -webkit-user-select: none;
 }
 
-.film-grid.is-focus .is-active figcaption {
+.film-viewer__stage .film-photo img {
+  object-fit: contain;
+}
+
+.film-viewer__stage figcaption {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
+}
+
+.film-strip {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.film-strip li {
+  flex: 0 0 calc((100% - 7 * 6px) / 8);
+  scroll-snap-align: center;
+}
+
+.film-strip__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  background: #1a1a1a;
+  cursor: pointer;
+  opacity: 0.5;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: opacity 0.2s ease;
+}
+
+.film-strip__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film-strip__thumb:hover {
+  opacity: 0.85;
+}
+
+.film-strip__thumb.is-current {
+  opacity: 1;
+  outline-color: var(--fg);
+}
+
+.film-strip__thumb:focus-visible {
+  opacity: 1;
+  outline-color: var(--fg);
+  outline-offset: 2px;
+}
+
+@media (max-width: 699px) {
+  .film-strip li {
+    flex-basis: calc((100% - 3 * 6px) / 4.4);
+  }
+}
+
+/* Chuyển ảnh trong khung lớn: mờ chéo nhanh tại chỗ. */
+::view-transition-group(film-stage) {
+  animation-duration: 0.25s;
 }
 
 .film-photo__count {
@@ -1673,21 +1712,3 @@ h3.tile__title {
   }
 }
 
-.film-grid.is-focus .is-active .film-photo img {
-  object-fit: contain;
-}
-
-
-@media (min-width: 900px) {
-  .film-grid.is-focus {
-    --cols: var(--cols-d, 6);
-  }
-
-  .film-grid.is-focus .film-grid__item {
-    grid-column: span 1;
-  }
-
-  .film-grid.is-focus .film-grid__item.is-last {
-    grid-column: span var(--span-d, 1);
-  }
-}

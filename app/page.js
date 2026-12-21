@@ -1,4 +1,7 @@
 import LocalBusinessJsonLd from '@/components/seo/LocalBusinessJsonLd';
+import FilmLogo from '@/components/FilmLogo';
+import FilmMosaic from '@/components/FilmMosaic';
+import { FILM_PHOTOS, FILM_TITLE } from '@/lib/film';
 
 const TOP_TILES = [
   {
@@ -136,6 +139,23 @@ export default function HomePage() {
           <TileImage item={KITCHEN} />
           <TileText item={KITCHEN} Heading="h3" />
         </article>
+      </section>
+
+      <section className="film-home" aria-labelledby="film-home-title">
+        <div className="wrap">
+          <header className="film-head">
+            <p className="film-head__kicker">Ảnh chụp ở trại</p>
+            <h2 id="film-home-title" className="film-head__logo">
+              <FilmLogo title={FILM_TITLE} />
+            </h2>
+          </header>
+          <FilmMosaic photos={FILM_PHOTOS} label="Ảnh camping của Camp Nhà Thỏ" />
+          <p className="film-home__more">
+            <a href="/film" className="text-link">
+              Xem tất cả ảnh
+            </a>
+          </p>
+        </div>
       </section>
     </>
   );

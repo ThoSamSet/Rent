@@ -36,12 +36,20 @@ function sizeClass(index, total) {
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Chạy cập nhật trong view transition nếu trình duyệt có, không thì cập nhật ngay. */
-function withTransition(update) {
+/**
+ * Chạy cập nhật trong view transition nếu trình duyệt có, không thì cập nhật ngay.
+ * `after` chạy ngay khi DOM mới đã dựng, trước khi chụp ảnh trạng thái mới (để cuộn trang
+ * vào đúng chỗ ngay trong hiệu ứng, không giật sau đó).
+ */
+function withTransition(update, after) {
+  const run = () => {
+    flushSync(update);
+    after?.();
+  };
   if (typeof document.startViewTransition === 'function' && !reduceMotion()) {
-    document.startViewTransition(() => flushSync(update));
+    document.startViewTransition(run);
   } else {
-    update();
+    run();
   }
 }
 
@@ -50,7 +58,9 @@ function withTransition(update) {
  * bên dưới là dải ảnh nhỏ đủ mọi ảnh theo thứ tự cố định; bấm lại hoặc nhấn Esc để trở về.
  * Khi đang phóng to: nút trái/phải, phím mũi tên, vuốt ngang hoặc bấm ảnh nhỏ để sang ảnh khác.
  *
- * Hiệu ứng: lúc phóng to / thu nhỏ, ảnh bay giữa ô của nó trong lưới và khung lớn (tên film-N).
+ * Hiệu ứng: lúc phóng to / thu nhỏ, chỉ ảnh được bấm mang tên film-fly và bay giữa ô của nó trong
+ * lưới và khung lớn; phần còn lại mờ chéo cùng cả trang. (Trước đây cả 17 ô đều có tên, mỗi ô thành
+ * một lớp riêng đè lên trang, trên điện thoại hiện thành nhiều mảng tối/đen.)
  * Lúc chuyển ảnh, khung lớn mang tên chung film-stage nên chỉ mờ chéo tại chỗ. Dải ảnh nhỏ không
  * có tên hiệu ứng và không đổi thứ tự, nên đứng yên. (Trước đây ảnh đang xem bị rút khỏi dải:
  * đi vòng ảnh 1 ↔ ảnh cuối làm cả dải dịch một ô và mọi ảnh nhỏ bay loạn.)
@@ -59,17 +69,41 @@ function withTransition(update) {
 export default function FilmGrid({ photos }) {
   const [active, setActive] = useState(null);
   const [navMode, setNavMode] = useState(false); // đang chuyển ảnh trong khung lớn
+  const [fly, setFly] = useState(null); // ô duy nhất trong lưới mang tên hiệu ứng film-fly
+  const gridRef = useRef(null);
   const stageRef = useRef(null);
   const stripRef = useRef(null);
   const touchRef = useRef(null); // điểm bắt đầu vuốt
   const swipedRef = useRef(false); // vừa vuốt xong thì bỏ qua cú bấm đi kèm
   const count = photos.length;
 
-  // Phóng to / thu nhỏ: ảnh bay giữa lưới và khung lớn.
-  const zoom = useCallback((next) => {
-    flushSync(() => setNavMode(false));
-    withTransition(() => setActive(next));
-  }, []);
+  // Phóng to / thu nhỏ: ảnh bay giữa ô của nó trong lưới và khung lớn.
+  // Trang được cuộn ngay trong hiệu ứng: mở thì khung lớn nằm dưới header, đóng thì ô ảnh ở giữa màn hình.
+  const zoom = useCallback(
+    (next) => {
+      const target = next ?? active;
+      flushSync(() => {
+        setNavMode(false);
+        setFly(target);
+      });
+      withTransition(
+        () => setActive(next),
+        () => {
+          const el = next === null ? gridRef.current?.children[target] : stageRef.current;
+          if (!el) {
+            return;
+          }
+          const rect = el.getBoundingClientRect();
+          const top =
+            next === null
+              ? rect.top + window.scrollY - (window.innerHeight - rect.height) / 2
+              : rect.top + window.scrollY - 76;
+          window.scrollTo({ top, behavior: 'instant' });
+        },
+      );
+    },
+    [active],
+  );
 
   // Sang ảnh khác trong khung lớn: chỉ mờ chéo, dải ảnh nhỏ đứng yên.
   const goTo = useCallback((next) => {
@@ -105,22 +139,6 @@ export default function FilmGrid({ photos }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [active, step, zoom]);
-
-  // Mới phóng to: đưa khung lớn lên ngay dưới header khi lưới đã xếp xong.
-  const isOpen = active !== null;
-  useEffect(() => {
-    if (!isOpen) {
-      return undefined;
-    }
-    const timer = window.setTimeout(() => {
-      const stage = stageRef.current;
-      if (stage) {
-        const top = stage.getBoundingClientRect().top + window.scrollY - 76;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    }, 450);
-    return () => window.clearTimeout(timer);
-  }, [isOpen]);
 
   // Giữ ảnh nhỏ đang xem ở giữa dải (chỉ cuộn ngang trong dải, không cuộn trang).
   useEffect(() => {
@@ -158,12 +176,12 @@ export default function FilmGrid({ photos }) {
 
   if (active === null) {
     return (
-      <ul className="film-grid">
+      <ul ref={gridRef} className="film-grid">
         {photos.map((photo, index) => (
           <li
             key={photo.src}
             className={`film-grid__item ${sizeClass(index, count)}`}
-            style={{ viewTransitionName: `film-${index}` }}
+            style={index === fly ? { viewTransitionName: 'film-fly' } : undefined}
           >
             <figure
               className="film-photo"
@@ -201,7 +219,7 @@ export default function FilmGrid({ photos }) {
       <div
         ref={stageRef}
         className="film-viewer__stage"
-        style={{ viewTransitionName: navMode ? 'film-stage' : `film-${active}` }}
+        style={{ viewTransitionName: navMode ? 'film-stage' : 'film-fly' }}
       >
         <figure
           className="film-photo"

@@ -20,7 +20,6 @@ const OLD_PAGES = [
   'locations',
   'Notes',
   'contact',
-  'film',
   'blog',
   'blog/chonbaicamtraimuachen',
   'blog/checklistcampingnhatban',
